@@ -1,0 +1,111 @@
+/* Page wrapper */
+.referral-page {
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  background: linear-gradient(to bottom right, #0f172a, #020617);
+  color: #fff;
+}
+
+/* Title */
+.page-title {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Section title */
+.section-title {
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+/* Form card */
+.form-card {
+  background: #ffffff;
+  color: #111;
+  border-radius: 14px;
+  padding: 1.5rem;
+  max-width: 900px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* Form grid */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+/* Inputs */
+.form-grid input {
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.form-grid input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+/* Button */
+.primary-btn {
+  padding: 0.6rem 1.4rem;
+  border-radius: 10px;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.primary-btn:hover {
+  background: #1e40af;
+}
+
+/* Referral list grid */
+.list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+/* Referral card */
+.referral-card {
+  background: #ffffff;
+  color: #111;
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.referral-card p {
+  margin: 0.25rem 0;
+}
+
+/* Status badges */
+.status {
+  font-weight: 700;
+}
+
+.status.approved {
+  color: #16a34a;
+}
+
+.status.pending {
+  color: #f59e0b;
+}
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 1.4rem;
+  }
+
+  .form-card {
+    padding: 1.1rem;
+  }
+}
