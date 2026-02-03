@@ -17,6 +17,7 @@ import ReferralSystem from "./pages/ReferralSystem";
 import Announcements from "./pages/Announcements";
 import Guidance from "./pages/Guidance";
 import Posts from "./pages/Posts";
+import BatchAlumni from "./pages/BatchAlumni";
 
 
 
@@ -42,6 +43,7 @@ function App() {
         <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
         <Route path="/jobs" element={<ProtectedRoute><Jobs /></ProtectedRoute>} />
         <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
+        <Route path="/batch-alumni" element={<ProtectedRoute><BatchAlumni /></ProtectedRoute>} />
 
 
         

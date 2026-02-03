@@ -1,4 +1,5 @@
 import Navbar from "../components/Navbar";
+import backgroundImage from "../assets/Image1.jpeg";
 
 function Announcements() {
   const announcements = [
@@ -10,22 +11,45 @@ function Announcements() {
   return (
     <>
       <Navbar />
-      <div style={{ width: "60%", margin: "40px auto" }}>
-        <h2>📢 Announcements</h2>
+      <div
+        style={{
+          minHeight: "100vh",
+          backgroundImage: `linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url(${backgroundImage})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          padding: "40px 20px",
+          color: "#fff",
+          fontFamily: "Segoe UI, sans-serif",
+        }}
+      >
+        <h2 style={{ textAlign: "center", fontSize: "32px", marginBottom: "30px" }}>
+          📢 Announcements
+        </h2>
 
-        {announcements.map((a, i) => (
-          <div
-            key={i}
-            style={{
-              border: "1px solid #ddd",
-              padding: "12px",
-              marginBottom: "10px",
-              borderRadius: "8px",
-            }}
-          >
-            {a}
-          </div>
-        ))}
+        <div
+          style={{
+            maxWidth: "700px",
+            margin: "0 auto",
+            display: "flex",
+            flexDirection: "column",
+            gap: "15px",
+          }}
+        >
+          {announcements.map((a, i) => (
+            <div
+              key={i}
+              style={{
+                borderRadius: "12px",
+                padding: "18px 20px",
+                backgroundColor: "rgba(0,0,0,0.5)",
+                boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
+                fontSize: "18px",
+              }}
+            >
+              {a}
+            </div>
+          ))}
+        </div>
       </div>
     </>
   );

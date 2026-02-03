@@ -11,6 +11,9 @@ function Signup() {
     password: "",
     batch: "",
     degree: "",
+    status: "current", // "current" or "passed"
+    company: "",
+    role: "",
   });
 
   const handleChange = (e) => {
@@ -70,21 +73,67 @@ function Signup() {
 
           <input
             type="text"
-            name="batch"
-            placeholder="Batch (e.g. 2013)"
-            value={formData.batch}
-            onChange={handleChange}
-            style={styles.input}
-          />
-
-          <input
-            type="text"
             name="degree"
             placeholder="Degree (e.g. B.A. Economics)"
             value={formData.degree}
             onChange={handleChange}
             style={styles.input}
           />
+
+          {/* Radio buttons for status */}
+          <div style={styles.radioGroup}>
+            <label style={styles.radioLabel}>
+              <input
+                type="radio"
+                name="status"
+                value="current"
+                checked={formData.status === "current"}
+                onChange={handleChange}
+              />
+              Currently Studying
+            </label>
+
+            <label style={styles.radioLabel}>
+              <input
+                type="radio"
+                name="status"
+                value="passed"
+                checked={formData.status === "passed"}
+                onChange={handleChange}
+              />
+              Passed Out
+            </label>
+          </div>
+
+          {/* Show batch, company, and role only if "Passed Out" */}
+          {formData.status === "passed" && (
+            <>
+              <input
+                type="text"
+                name="batch"
+                placeholder="Batch (e.g. 2013)"
+                value={formData.batch}
+                onChange={handleChange}
+                style={styles.input}
+              />
+              <input
+                type="text"
+                name="company"
+                placeholder="Company Name"
+                value={formData.company}
+                onChange={handleChange}
+                style={styles.input}
+              />
+              <input
+                type="text"
+                name="role"
+                placeholder="Role in Company"
+                value={formData.role}
+                onChange={handleChange}
+                style={styles.input}
+              />
+            </>
+          )}
 
           <button type="submit" style={styles.button}>
             Sign Up
@@ -169,6 +218,18 @@ const styles = {
     color: "#38bdf8",
     textDecoration: "underline",
     cursor: "pointer",
+  },
+
+  radioGroup: {
+    display: "flex",
+    justifyContent: "space-around",
+    marginTop: "10px",
+    marginBottom: "10px",
+  },
+
+  radioLabel: {
+    color: "#ffffff",
+    fontSize: "16px",
   },
 };
 
