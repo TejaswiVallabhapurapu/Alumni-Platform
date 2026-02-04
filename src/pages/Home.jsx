@@ -1,53 +1,29 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
-import backgroundImage from "../assets/backgroundImage.jpeg"; // same as landing page
+import backgroundImage from "../assets/backgroundImage.jpeg";
 
-function BatchAlumni() {
-  // Mock batch alumni data
-  const [alumni, setAlumni] = useState([
-    {
-      name: "Rahul Sharma",
-      email: "rahul@email.com",
-      college: "ABC University",
-      batch: "2022",
-      company: "Google",
-      photo: "https://randomuser.me/api/portraits/men/11.jpg",
-    },
-    {
-      name: "Anita Singh",
-      email: "anita@email.com",
-      college: "ABC University",
-      batch: "2022",
-      company: "Amazon",
-      photo: "https://randomuser.me/api/portraits/women/21.jpg",
-    },
-    {
-      name: "Rohit Verma",
-      email: "rohit@email.com",
-      college: "ABC University",
-      batch: "2022",
-      company: "Microsoft",
-      photo: "https://randomuser.me/api/portraits/men/31.jpg",
-    },
-    {
-      name: "Sneha Rao",
-      email: "sneha@email.com",
-      college: "ABC University",
-      batch: "2022",
-      company: "Facebook",
-      photo: "https://randomuser.me/api/portraits/women/41.jpg",
-    },
-  ]);
+function Home() {
+  const navigate = useNavigate();
 
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [visibleCount, setVisibleCount] = useState(2); // Number of cards visible
+  const features = [
+    { title: "Resume Upload", path: "/resume", icon: "📄" },
+    { title: "Chats", path: "/chats", icon: "💬" },
+    { title: "Referral System", path: "/referrals", icon: "🤝" },
+    { title: "Events", path: "/events", icon: "🎉" },
+    { title: "Announcements", path: "/announcements", icon: "📢" },
+    { title: "Posts", path: "/posts", icon: "📝" },
+    { title: "Jobs Board", path: "/jobs", icon: "💼" },
+    { title: "Batch Alumni", path: "/batch-alumni", icon: "👥" },
+  ];
 
-  // Responsive number of cards
+  const [columns, setColumns] = useState(3);
+
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth < 640) setVisibleCount(1);
-      else if (window.innerWidth < 1024) setVisibleCount(2);
-      else setVisibleCount(3);
+      if (window.innerWidth < 640) setColumns(1);
+      else if (window.innerWidth < 1024) setColumns(2);
+      else setColumns(3);
     };
 
     handleResize();
@@ -55,67 +31,44 @@ function BatchAlumni() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Auto slide carousel
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) =>
-        prev + visibleCount >= alumni.length ? 0 : prev + visibleCount
-      );
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [visibleCount, alumni.length]);
-
-  // Get visible alumni for carousel
-  const visibleAlumni = alumni.slice(
-    currentIndex,
-    currentIndex + visibleCount
-  );
-
-  const nextSlide = () => {
-    setCurrentIndex((prev) =>
-      prev + visibleCount >= alumni.length ? 0 : prev + visibleCount
-    );
-  };
-
-  const prevSlide = () => {
-    setCurrentIndex((prev) =>
-      prev - visibleCount < 0 ? alumni.length - visibleCount : prev - visibleCount
-    );
-  };
-
   return (
     <>
       <Navbar />
+
       <div
         style={{
           ...styles.page,
-          backgroundImage: `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url(${backgroundImage})`,
+          backgroundImage: `linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url(${backgroundImage})`,
         }}
       >
         <div style={styles.container}>
-          <h2 style={styles.title}>👥 Alumni of Your Batch</h2>
-
-          <div style={styles.carouselContainer}>
-            <button onClick={prevSlide} style={styles.arrowBtn}>⬅</button>
-
-            <div style={styles.carouselRow}>
-              {visibleAlumni.map((a, i) => (
-                <div key={i} style={styles.card}>
-                  <img
-                    src={a.photo}
-                    alt={a.name}
-                    style={styles.photo}
-                  />
-                  <h3>{a.name}</h3>
-                  <p><b>Email:</b> {a.email}</p>
-                  <p><b>College:</b> {a.college}</p>
-                  <p><b>Batch:</b> {a.batch}</p>
-                  <p><b>Company:</b> {a.company}</p>
+          {/* CARDS GRID – FIRST VIEW */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: `repeat(${columns}, 1fr)`,
+              gap: "25px",
+              width: "100%",
+            }}
+          >
+            {features.map((item, index) => (
+              <div
+                key={index}
+                onClick={() => navigate(item.path)}
+                style={styles.card}
+                onMouseEnter={(e) =>
+                  (e.currentTarget.style.transform = "scale(1.05)")
+                }
+                onMouseLeave={(e) =>
+                  (e.currentTarget.style.transform = "scale(1)")
+                }
+              >
+                <div style={{ fontSize: "36px", marginBottom: "10px" }}>
+                  {item.icon}
                 </div>
-              ))}
-            </div>
-
-            <button onClick={nextSlide} style={styles.arrowBtn}>➡</button>
+                <span>{item.title}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -127,67 +80,34 @@ const styles = {
   page: {
     width: "100%",
     minHeight: "100vh",
-    color: "#fff",
     backgroundSize: "cover",
     backgroundPosition: "center",
-    backgroundRepeat: "no-repeat",
-    fontFamily: "Segoe UI, sans-serif",
-    padding: "40px 20px",
+    display: "flex",
+    alignItems: "center",
   },
 
   container: {
+    width: "100%",
     maxWidth: "1200px",
     margin: "0 auto",
-    textAlign: "center",
-  },
-
-  title: {
-    fontSize: "36px",
-    marginBottom: "30px",
-  },
-
-  carouselContainer: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: "20px",
-  },
-
-  carouselRow: {
-    display: "flex",
-    gap: "20px",
-    overflow: "hidden",
+    padding: "20px",
   },
 
   card: {
-    backgroundColor: "rgba(255,255,255,0.1)",
-    borderRadius: "12px",
-    padding: "20px",
-    minWidth: "220px",
-    maxWidth: "260px",
-    textAlign: "center",
-    transition: "transform 0.3s ease",
-  },
-
-  photo: {
-    width: "100px",
-    height: "100px",
-    borderRadius: "50%",
-    objectFit: "cover",
-    marginBottom: "10px",
-    border: "2px solid #fff",
-  },
-
-  arrowBtn: {
-    background: "#111827",
-    color: "#fff",
-    border: "none",
-    borderRadius: "10px",
-    padding: "10px 14px",
-    cursor: "pointer",
+    background: "#97bcf1",
+    color: "#000",
+    minHeight: "160px",
+    borderRadius: "16px",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    fontWeight: "bold",
     fontSize: "18px",
-    alignSelf: "center",
+    cursor: "pointer",
+    transition: "all 0.3s ease",
+    boxShadow: "0 6px 15px rgba(0,0,0,0.3)",
   },
 };
 
-export default BatchAlumni;
+export default Home;
